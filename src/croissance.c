@@ -7,6 +7,7 @@
 
 #include "croissance.h"
 #include "queue.h"
+#include "alea.h"
 
 // prototypes des fonctions locales
 
@@ -35,4 +36,15 @@ float clampDirection(float dir)
 int canGrow(float probabilite)
 {
     return (randomReal() < probabilite / 100.0);
+}
+
+int howManyBranches(float p1, float p2)
+{
+    double u = randomReal();   // un seul tirage, entre 0 (compris) et 1 (non compris)
+
+    if (u < p1 / 100.0)
+        return 1;
+    if (u < (p1 + p2) / 100.0)
+        return 2;
+    return 3;
 }
