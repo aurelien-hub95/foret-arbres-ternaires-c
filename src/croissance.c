@@ -74,7 +74,7 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison)
 
 int howManyBranches(float p1, float p2)
 {
-    double u = randomReal();   // un seul tirage, entre 0 (compris) et 1 (non compris)
+    double u = randomReal();
 
     if (u < p1 / 100.0)
         return 1;
