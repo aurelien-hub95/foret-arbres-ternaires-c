@@ -2,6 +2,7 @@
 
 #include "arbre_foret.h"
 #include <stddef.h>
+#include <stddef.h>
 
 int countBranches(t_rameau *r)
 {
@@ -24,25 +25,65 @@ int countBuds(t_rameau *r)
 }
 
 
-void freeBranches(t_rameau *r)
+
+int computeHeight(t_rameau *r)
 {
     if (r == NULL)
-        return;
+        return -1;
+
+    int max = r->gen;
+    for (int i = 0; i < r->nb_fils; i++)
+    {
+        int h = computeHeight(r->p_fils[i]);
+        if (h > max)
+            max = h;
+    }
+    return max;
+}
+
+float computeTop(t_rameau *r)
+{
+    if (r == NULL)
+        return 0;
+
+    float max = r->y;
+    for (int i = 0; i < r->nb_fils; i++)
+    {
+        float t = computeTop(r->p_fils[i]);
+        if (t > max)
+            max = t;
+    }
+    return max;
+}
+
+float computeXMin(t_rameau *r)
+{
+    float xmin = r->x;                       // candidat : le rameau lui-même
 
     for (int i = 0; i < r->nb_fils; i++)
     {
-        freeBranches(r->p_fils[i]);
+        float m = computeXMin(r->p_fils[i]); // minimum du sous-arbre du fils i
+        if (m < xmin)
+        {
+            xmin = m;
+        }
     }
-    free(r->p_fils);
-    free(r);
+
+    return xmin;
 }
 
-
-t_arbre_foret createForestTree(int id, float x, float y, int seed)
+float computeXMax(t_rameau *r)
 {
-    t_arbre_foret tree;
-    tree.id = id;
-    tree.step = createTreeStep(x, y, seed);
-    tree.hauteur = computeHeight(tree.step.arbre.pied);
-    
+    float xmax = r->x;
+
+    for (int i = 0; i < r->nb_fils; i++)
+    {
+        float m = computeXMax(r->p_fils[i]);
+        if (m > xmax)
+        {
+            xmax = m;
+        }
+    }
+
+    return xmax;
 }
