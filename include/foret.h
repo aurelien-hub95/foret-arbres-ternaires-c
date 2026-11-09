@@ -23,6 +23,19 @@ int columnOf(t_foret *f, float x);
  */
 int rowOf(t_foret *f, float y);
 
+typedef struct {
+    int K;
+    int E;
+    int C;
+    int HMAX;
+    double A;
+    int P_max;
+    t_arbre_foret *arbres;
+    int **occupation;
+    double **lumiere;
+    int saison;
+} t_foret;
+
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
 
 #endif //FORET_FORET_H
