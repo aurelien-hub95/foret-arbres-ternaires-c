@@ -36,6 +36,7 @@ typedef struct {
     int saison;
 } t_foret;
 
+void addTreeToGrid(t_foret *f, t_rameau *r);
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
 
 #endif //FORET_FORET_H

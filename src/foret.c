@@ -67,3 +67,13 @@ void addToGrid(t_foret *f, t_rameau *r)
     int col = columnOf(f, r->x);
     f->occupation[row][col]++;
 }
+
+void addTreeToGrid(t_foret *f, t_rameau *r)
+{
+    if (r !=NULL){
+        addToGrid(f, r);
+        for (int i =0; i < r->nb_fils;i++){
+            addTreeToGrid(f, r->p_fils[i]);
+        }
+    }
+}
