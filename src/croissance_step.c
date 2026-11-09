@@ -51,3 +51,10 @@ void growTreeStep(t_arbre_step *t)
 }
 
 
+void clearBuds(t_arbre_step *t)
+{
+    while (!isEmptyQueue(t->bourgeons))
+    {
+        dequeue(&t->bourgeons);
+    }
+}

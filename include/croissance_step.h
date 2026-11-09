@@ -14,6 +14,9 @@ typedef struct s_arbre_step {
 } t_arbre_step;
 
 t_arbre_step createTreeStep(float x, float y, int seed);
+
 void growTreeStep(t_arbre_step *t);
+
+void clearBuds(t_arbre_step *t);
 
 #endif //FICHIERS_FOURNIS_CROISSANCE_STEP_H
