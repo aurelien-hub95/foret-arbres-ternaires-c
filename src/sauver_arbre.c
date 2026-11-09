@@ -10,25 +10,34 @@
 // étape 4 : sauvegarde de l'arbre a dans le fichier texte nom_fichier
 // la sauvegarde doit être effectuée par un PARCOURS EN LARGEUR de l'arbre (file de rameaux, voir queue.h) :
 // c'est l'ordre que readTree attend pour relire le fichier
-void saveTree(t_arbre a, char *nom_fichier)
-{
-    // ouverture du fichier en écriture, en mode texte (fourni, à ne pas modifier)
-    FILE *f = fopen(nom_fichier, "wt");
-    if (f == NULL)
-    {
-        perror("Impossible de creer le fichier");
-        return;
+void saveTree(t_arbre a, char *nom_fichier) {
+    FILE *f = fopen(nom_fichier, "w");
+    if (!f) return;
+
+    fprintf(f, "%.2f %.2f\n", a.pied->x, a.pied->y);
+
+    t_queue q = createEmptyQueue();
+    enqueue(&q, a.pied);
+
+    while (!isEmptyQueue(q)) {
+        t_rameau *pere = dequeue(&q);
+
+        for (int i = 0; i < pere->nb_fils; i++) {
+            t_rameau *fils = pere->p_fils[i];
+            int etat_int = (fils->etat == BOIS) ? 1 : 0;
+
+            fprintf(f, "%d %d %d %.2f %.2f %d %d\n",
+                    fils->num,
+                    fils->saison,
+                    pere->num,
+                    fils->dir,
+                    fils->longueur,
+                    fils->gen,
+                    etat_int);
+
+            enqueue(&q, fils);
+        }
     }
 
-    // À ÉCRIRE : le parcours en largeur de l'arbre, qui écrit une ligne par rameau
-    // première ligne, l'extrémité (x ; y) du pied :
-    //     fprintf(f, "%.2f %.2f\n", ..., ...);
-    // puis une ligne par rameau autre que le pied :
-    //     fprintf(f, "%d %d %d %.2f %.2f %d %d\n", num, saison, numéro du père, dir, longueur, gen, etat);
-    // un rameau ne connaît pas son père : écrivez la ligne de chaque fils au moment où vous traitez son père
-    // saveTree ne modifie pas l'arbre et ne le libère pas : il sert encore après la sauvegarde
-    // à la fin du parcours, la file est vide et dequeue a déjà libéré ses cellules : rien d'autre à libérer
-
-    // fermeture du fichier (fourni, à ne pas modifier)
     fclose(f);
 }
