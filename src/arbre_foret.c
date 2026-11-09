@@ -21,3 +21,15 @@ int countBuds(t_rameau *r)
         total += countBuds(r->p_fils[i]);
     return total;
 }
+
+float computeXMin(t_rameau *r)
+{
+    float xmin= r->x;
+    for (int i = 0; i < r->nb_fils; i++){
+        float mbis = computeXMin(r->p_fils[i]);
+        if(mbis < xmin){
+            xmin = mbis;
+        }
+    }
+    return xmin;
+}
