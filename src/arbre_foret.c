@@ -37,9 +37,9 @@ float computeXMax(t_rameau *r)
 {
     float xmax = r->x;
     for (int i = 0; i < r->nb_fils; i++){
-        float m = computeXMax(r->p_fils[i]);
-        if (m > xmax){
-            xmax = m;
+        float mter = computeXMax(r->p_fils[i]);
+        if (mter > xmax){
+            xmax = mter;
         }
     }
     return xmax;
