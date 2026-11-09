@@ -20,13 +20,13 @@ int main(void)
     displayTree(a);
 
     // dessin de profil, à ouvrir dans un navigateur web
-    drawSvg(a.pied, "output/exemple1.svg");
+    drawSvg(a.pied, "output/arbre_grand.svg");
 
     // animation de la pousse, saison par saison (0.5 s par saison)
-    animateSvg(a.pied, "output/exemple1_animation.svg", 0.5);
+    animateSvg(a.pied, "output/arbre_grand_animation.svg", 0.5);
 
     // trois vues interactives : arbres informatiques et arbre de rameaux
-    drawHtml(a.pied, "output/exemple1.html");
+    drawHtml(a.pied, "output/arbre_grand.html");
 
     return 0;
 }

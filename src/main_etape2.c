@@ -5,12 +5,12 @@
    tester les fonctions de croissance, une par une, dans l'ordre du sujet */
 
 #include <stdio.h>
-#include "arbre.h"
-#include "arbres_utils.h"
-#include "dessin.h"
-#include "alea.h"
-#include "queue.h"
-#include "croissance.h"
+#include "../include/arbre.h"
+#include "../utils/include/arbres_utils.h"
+#include "../utils/include/dessin.h"
+#include "../utils/include/alea.h"
+#include "../include/queue.h"
+#include "../include/croissance.h"
 
 int main(void)
 {
