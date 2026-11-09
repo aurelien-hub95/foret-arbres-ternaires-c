@@ -86,29 +86,39 @@ int howManyBranches(float p1, float p2)
 
 void growTree(t_arbre *a, int nbSaisons)
 {
-    t_queue F = createEmptyQueue();
-    enqueue(&F, a->pied);
+    t_queue F = createEmptyQueue();   
+    t_queue G;                        
 
-    for (int s = 1; s <= nbSaisons; s++) {
-        t_queue G = createEmptyQueue();
+    enqueue(&F, a->pied);             
 
-        while (!isEmptyQueue(F)) {
+    for (int saison = 1; saison <= nbSaisons; saison++)
+    {
+        G = createEmptyQueue();
+
+        while (!isEmptyQueue(F))
+        {
             t_rameau *b = dequeue(&F);
 
-            if (canGrow(95.0f)) {
-                int n = howManyBranches(70.0f, 25.0f);
-                growBud(a, b, n, s);
-                for (int i = 0; i < n; i++) {
+            if (canGrow(95))
+            {
+                int n = howManyBranches(70, 25);
+                growBud(a, b, n, saison);
+                for (int i = 0; i < b->nb_fils; i++)
+                {
                     enqueue(&G, b->p_fils[i]);
                 }
-            } else {
+            }
+            else
+            {
                 enqueue(&G, b);
             }
         }
-        F = G;
+
+        F = G;                        
     }
 
-    while (!isEmptyQueue(F)) {
+    while (!isEmptyQueue(F))
+    {
         dequeue(&F);
     }
 }
