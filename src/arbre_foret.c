@@ -58,13 +58,11 @@ float computeTop(t_rameau *r)
 
 float computeXMin(t_rameau *r)
 {
-    float xmin = r->x;                       // candidat : le rameau lui-même
+    float xmin = r->x;
 
-    for (int i = 0; i < r->nb_fils; i++)
-    {
-        float m = computeXMin(r->p_fils[i]); // minimum du sous-arbre du fils i
-        if (m < xmin)
-        {
+    for (int i = 0; i < r->nb_fils; i++){
+        float m = computeXMin(r->p_fils[i]);
+        if (m < xmin){
             xmin = m;
         }
     }
@@ -75,15 +73,11 @@ float computeXMin(t_rameau *r)
 float computeXMax(t_rameau *r)
 {
     float xmax = r->x;
-
-    for (int i = 0; i < r->nb_fils; i++)
-    {
+    for (int i = 0; i < r->nb_fils; i++){
         float m = computeXMax(r->p_fils[i]);
-        if (m > xmax)
-        {
+        if (m > xmax){
             xmax = m;
         }
     }
-
     return xmax;
 }
