@@ -17,3 +17,23 @@ void freeBranches(t_rameau *r)
     free(r);
 }
 
+
+int countBranches(t_rameau *r)
+{
+    int total = 1;
+    for (int i = 0; i < r->nb_fils; i++)
+        total += countBranches(r->p_fils[i]);
+    return total;
+}
+
+
+int countBuds(t_rameau *r)
+{
+    if (r->nb_fils == 0)
+        return 1;
+
+    int total = 0;
+    for (int i = 0; i < r->nb_fils; i++)
+        total += countBuds(r->p_fils[i]);
+    return total;
+}
