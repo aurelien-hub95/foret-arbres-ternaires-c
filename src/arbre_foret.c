@@ -2,6 +2,7 @@
 
 #include "arbre_foret.h"
 #include <stddef.h>
+#include <stddef.h>
 
 int countBranches(t_rameau *r)
 {
