@@ -62,7 +62,7 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison)
                 dir = b->dir - angle;
             }else
             {
-                dir = b->dir + angle;
+                dir = b->dir +angle;
             }
         }
         longueur= randomBetween(0.7, 1.3);
