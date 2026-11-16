@@ -1,8 +1,9 @@
 /* foret.c : partie 2, étapes 4 à 6 — la forêt, ses grilles d'occupation et de lumière, sa pousse (code fourni, à compléter) */
 
 #include <math.h>
+#include <stdlib.h>
 #include "foret.h"
-#include "stdlib.h"
+#include "arbre_foret.h"
 
 /* ---------------------------------------------------------------- code fourni */
 

@@ -123,7 +123,6 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
         t_rameau *fils = growBranch(&a->step.arbre, b, a->step.saison, dir, longueur);
         b->p_fils[i] = fils;
 
-        // mise à jour des mesures avec le nouveau rameau
         if (fils->gen > a->hauteur)
             a->hauteur = fils->gen;
         if (fils->y > a->cime)
@@ -135,6 +134,71 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
     }
     b->nb_fils = n;
 
-    // le bourgeon b devient du bois, il est remplacé par n nouveaux bourgeons
     a->nb_bourgeons += n - 1;
+}
+
+
+void freeBranches(t_rameau *r)
+{
+    if (r == NULL)
+    {
+        return;
+    }
+    for (int i = 0; i < r->nb_fils; i++)
+    {
+        freeBranches(r->p_fils[i]);
+    }
+    free(r->p_fils);
+    free(r);
+}
+
+t_arbre_foret createForestTree(int id, float x, float y, int seed)
+{
+    t_arbre_foret a;
+
+    a.step = createTreeStep(x, y, seed);
+    a.id = id;
+    a.hauteur = 0;
+    a.cime = y;
+    a.xmin = x;
+    a.xmax = x;
+    a.nb_bourgeons = 1;
+    a.tronque = 0;
+
+    return a;
+}
+
+void freeForestTree(t_arbre_foret *a)
+{
+    clearBuds(&a->step);
+    freeBranches(a->step.arbre.pied);
+    a->step.arbre.pied = NULL;
+}
+
+
+void growSeason(t_arbre_foret *a, double lumiere)
+{
+    t_queue G = createEmptyQueue();
+    a->step.saison++;
+
+    while (!isEmptyQueue(a->step.bourgeons))
+    {
+        t_rameau *b = dequeue(&a->step.bourgeons);
+
+        if (canGrowInLight(lumiere))
+        {
+            int n = howManyBranchesInLight(lumiere);
+            growBudInLight(a, b, n, lumiere);
+            for (int i = 0; i < b->nb_fils; i++)
+            {
+                enqueue(&G, b->p_fils[i]);
+            }
+        }
+        else
+        {
+            enqueue(&G, b);
+        }
+    }
+
+    a->step.bourgeons = G;
 }
