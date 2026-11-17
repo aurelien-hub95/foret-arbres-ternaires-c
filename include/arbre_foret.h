@@ -26,6 +26,7 @@ t_arbre_foret createForestTree(int id, float x, float y, int seed);
 void freeForestTree(t_arbre_foret *a);
 
 void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere);
+void growSeason(t_arbre_foret *a, double lumiere);
 
 
 #endif //FORET_ARBRE_FORET_H

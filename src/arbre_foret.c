@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include "alea.h"
+#include "croissance_lumiere.h"
 
 float clampDirection(float);
 
