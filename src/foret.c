@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include "foret.h"
 #include "arbre_foret.h"
+#include "croissance_lumiere.h"
 
 /* ---------------------------------------------------------------- code fourni */
 
@@ -75,6 +76,64 @@ void addTreeToGrid(t_foret *f, t_rameau *r)
         addToGrid(f, r);
         for (int i =0; i < r->nb_fils;i++){
             addTreeToGrid(f, r->p_fils[i]);
+        }
+    }
+}
+
+void computeLight(t_foret *f)
+{
+    for (int c = 0; c < f->C; c++)
+    {
+        double l = 1.0;
+        for (int r = f->HMAX - 1; r >= 0; r--)
+        {
+            f->lumiere[r][c] = l;
+            for (int k = 0; k < f->occupation[r][c]; k++)
+            {
+                l *= (1.0 - f->A);
+            }
+        }
+    }
+}
+
+double getLight(t_foret *f, t_rameau *r)
+{
+    return f->lumiere[rowOf(f, r->y)][columnOf(f, r->x)];
+}
+
+void growSeasonInForest(t_foret *f, t_arbre_foret *a)
+{
+    a->step.saison++;
+
+    if (!a->tronque)
+    {
+        t_queue G = createEmptyQueue();
+
+        while (!isEmptyQueue(a->step.bourgeons))
+        {
+            t_rameau *b = dequeue(&a->step.bourgeons);
+            double lumiere = getLight(f, b);
+
+            if (canGrowInLight(lumiere))
+            {
+                int n = howManyBranchesInLight(lumiere);
+                growBudInLight(a, b, n, lumiere);
+                for (int i = 0; i < b->nb_fils; i++)
+                {
+                    addToGrid(f, b->p_fils[i]);
+                    enqueue(&G, b->p_fils[i]);
+                }
+            }
+            else
+            {
+                enqueue(&G, b);
+            }
+        }
+        a->step.bourgeons = G;
+
+        if (countBranches(a->step.arbre.pied) >= f->P_max)
+        {
+            a->tronque = 1;
         }
     }
 }

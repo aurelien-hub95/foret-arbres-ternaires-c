@@ -40,6 +40,9 @@ int rowOf(t_foret *f, float y);
 
 void addTreeToGrid(t_foret *f, t_rameau *r);
 t_foret createForest(int K, int E, int HMAX, double A, int P_max);
+void computeLight(t_foret *f);
+double getLight(t_foret *f, t_rameau *r);
+void growSeasonInForest(t_foret *f, t_arbre_foret *a);
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
 
 #endif //FORET_FORET_H
