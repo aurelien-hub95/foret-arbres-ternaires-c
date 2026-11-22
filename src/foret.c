@@ -167,3 +167,10 @@ void growForestSeason(t_foret *f)
     }
     f->saison++;
 }
+
+void simulateForest(t_foret *f, int S)
+{
+    for (int i = 0; i < S; i++){
+        growForestSeason(f);
+    }
+}
