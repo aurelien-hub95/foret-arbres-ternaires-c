@@ -13,10 +13,17 @@ static void measureFile(const char *nom_fichier)
 {
     t_arbre a = readTree(nom_fichier);
 
+    // printf("%-22s : rameaux %5d (nb_rameaux %5d), hauteur %2d, cime %.3f, extension %.3f, bourgeons %4d\n",
+    //        nom_fichier, countBranches(a.pied), a.nb_rameaux, computeHeight(a.pied), computeTop(a.pied),
+    //        computeXMax(a.pied) - computeXMin(a.pied), countBuds(a.pied));
+    // option computeExtension : à vous d'ajouter son test ici, elle doit donner la même extension
+    float xmin, xmax;
+
+    computeExtension(a.pied, &xmin, &xmax);
+
     printf("%-22s : rameaux %5d (nb_rameaux %5d), hauteur %2d, cime %.3f, extension %.3f, bourgeons %4d\n",
            nom_fichier, countBranches(a.pied), a.nb_rameaux, computeHeight(a.pied), computeTop(a.pied),
-           computeXMax(a.pied) - computeXMin(a.pied), countBuds(a.pied));
-    // option computeExtension : à vous d'ajouter son test ici, elle doit donner la même extension
+           xmax - xmin, countBuds(a.pied));
     freeBranches(a.pied);
 
     return;
@@ -25,7 +32,7 @@ static void measureFile(const char *nom_fichier)
 int main(void)
 {
     t_arbre_foret a;
-
+    float xmin, xmax;
     printf("attendu : exemple1 10 4 4,893 1,638 5 ; petit 10 3 4,135 2,675 4 ; moyen 38 8 8,311 9,280 10 ; grand 5518 30 30,926 46,720 1432\n");
     measureFile("data/exemple1.txt");
     measureFile("data/arbre_petit.txt");
@@ -33,13 +40,21 @@ int main(void)
     measureFile("data/arbre_grand.txt");
 
     // un arbre créé : ses mesures sont celles que calculent les fonctions récursives
+    // a = createForestTree(0, 0, 1, 1);
+    // printf("createForestTree(0, 0, 1, 1) : tenues à jour  %d rameau, hauteur %d, cime %.0f, extension %.0f, %d bourgeon\n",
+    //        a.step.arbre.nb_rameaux, a.hauteur, a.cime, a.xmax - a.xmin, a.nb_bourgeons);
+    // printf("                               récursives     %d rameau, hauteur %d, cime %.0f, extension %.0f, %d bourgeon\n",
+    //        countBranches(a.step.arbre.pied), computeHeight(a.step.arbre.pied), computeTop(a.step.arbre.pied),
+    //        computeXMax(a.step.arbre.pied) - computeXMin(a.step.arbre.pied), countBuds(a.step.arbre.pied));
+    // freeForestTree(&a);
     a = createForestTree(0, 0, 1, 1);
     printf("createForestTree(0, 0, 1, 1) : tenues à jour  %d rameau, hauteur %d, cime %.0f, extension %.0f, %d bourgeon\n",
            a.step.arbre.nb_rameaux, a.hauteur, a.cime, a.xmax - a.xmin, a.nb_bourgeons);
+
+    computeExtension(a.step.arbre.pied, &xmin, &xmax);
     printf("                               récursives     %d rameau, hauteur %d, cime %.0f, extension %.0f, %d bourgeon\n",
            countBranches(a.step.arbre.pied), computeHeight(a.step.arbre.pied), computeTop(a.step.arbre.pied),
-           computeXMax(a.step.arbre.pied) - computeXMin(a.step.arbre.pied), countBuds(a.step.arbre.pied));
+           xmax - xmin, countBuds(a.step.arbre.pied));
     freeForestTree(&a);
-
     return 0;
 }
