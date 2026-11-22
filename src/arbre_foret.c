@@ -126,7 +126,8 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
         else
         {
             int cote = randomInt(2);
-            float angle = randomBetween(30, 60);
+            // angle gardé en double : l'arrondir en float avant l'addition décale parfois dir d'un centième
+            double angle = randomBetween(30, 60);
             if (cote == 0)
                 dir = b->dir - angle;
             else

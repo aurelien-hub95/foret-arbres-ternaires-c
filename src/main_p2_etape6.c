@@ -63,10 +63,14 @@ static int checkForest(t_foret *f)
 
     for (int k = 0; k < f->K; k++)
     {
+        float xmin, xmax;
+
         p = f->arbres[k].step.arbre.pied;
+        // option computeExtension (computeXMin et computeXMax ne sont pas utilisées dans ce projet)
+        computeExtension(p, &xmin, &xmax);
         if (f->arbres[k].step.arbre.nb_rameaux != countBranches(p) || f->arbres[k].hauteur != computeHeight(p)
-            || f->arbres[k].cime != computeTop(p) || f->arbres[k].xmin != computeXMin(p)
-            || f->arbres[k].xmax != computeXMax(p) || f->arbres[k].nb_bourgeons != countBuds(p))
+            || f->arbres[k].cime != computeTop(p) || f->arbres[k].xmin != xmin
+            || f->arbres[k].xmax != xmax || f->arbres[k].nb_bourgeons != countBuds(p))
         {
             problemes++;
         }
