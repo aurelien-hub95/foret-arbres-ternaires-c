@@ -65,3 +65,4 @@ endforeach ()
 # parties suivantes du projet : chaque fichier, fourni plus tard, déclare ses cibles et leurs réglages
 include(cmake/partie2.cmake OPTIONAL)
 include(cmake/partie3.cmake OPTIONAL)
+include(cmake/bonus.cmake)

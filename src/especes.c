@@ -32,7 +32,7 @@ t_espece *findSpecies(char *nom)
     return res;
 }
 
-float clampDirection(float dir, double limite)
+float clampSpeciesDirection(float dir, double limite)
 {
     if (dir< -limite){
         dir =(float) -limite;
@@ -71,7 +71,7 @@ void growBudSpecies(t_arbre_foret *a, t_rameau *b, int n, double lumiere, t_espe
                 dir -= (float) e->derive;
             }
         }
-        dir = clampDirection(dir, e->limite);
+        dir = clampSpeciesDirection(dir, e->limite);
         float u = randomBetween(0.7, 1.3);
         float longueur = (float) ((0.5 + 0.5 * lumiere) * u * e->echelle);
 
