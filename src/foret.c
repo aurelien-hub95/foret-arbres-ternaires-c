@@ -158,3 +158,12 @@ void plantForest(t_foret *f, int seed, int identique)
         addToGrid(f,f->arbres[i].step.arbre.pied);
     }
 }
+
+void growForestSeason(t_foret *f)
+{
+    computeLight(f);
+    for (int i = 0; i < f->K; i++){
+        growSeasonInForest(f, &f->arbres[i]);
+    }
+    f->saison++;
+}
