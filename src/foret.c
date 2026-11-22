@@ -5,6 +5,7 @@
 #include "foret.h"
 #include "arbre_foret.h"
 #include "croissance_lumiere.h"
+#include "alea.h"
 
 /* ---------------------------------------------------------------- code fourni */
 
