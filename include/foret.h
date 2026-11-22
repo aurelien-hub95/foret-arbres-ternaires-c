@@ -45,4 +45,10 @@ double getLight(t_foret *f, t_rameau *r);
 void growSeasonInForest(t_foret *f, t_arbre_foret *a);
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
 
+void addToGrid(t_foret *f, t_rameau *r);
+void plantForest(t_foret *f, int seed, int identique);
+void growForestSeason(t_foret *f);
+void simulateForest(t_foret *f, int S);
+void freeForest(t_foret *f);
+
 #endif //FORET_FORET_H
