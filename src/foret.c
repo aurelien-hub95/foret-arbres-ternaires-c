@@ -137,3 +137,24 @@ void growSeasonInForest(t_foret *f, t_arbre_foret *a)
         }
     }
 }
+void plantForest(t_foret *f, int seed, int identique)
+{
+    for (int i = 0; i < f->K; i++){
+        float x = i * f->E + f->E / 2.0f;
+        f->arbres[i] = createForestTree(i, x, 1.0f, seed);
+    }
+    randomInit(seed);
+    if (!identique)
+    {
+        for (int i = 0; i < f->K; i++){
+            float y = (float) randomBetween(0.5, 1.5);
+            t_rameau *pied =f->arbres[i].step.arbre.pied;
+            pied->y =y;
+            pied->longueur =y;
+            f->arbres[i].cime = y;
+        }
+    }
+    for (int i = 0; i < f->K; i++){
+        addToGrid(f,f->arbres[i].step.arbre.pied);
+    }
+}
