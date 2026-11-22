@@ -17,8 +17,9 @@ typedef struct s_arbre_foret {
 int countBranches(t_rameau *r);
 int computeHeight(t_rameau *r);
 float computeTop(t_rameau *r);
-float computeXMin(t_rameau *r);
-float computeXMax(t_rameau *r);
+// float computeXMin(t_rameau *r);
+// float computeXMax(t_rameau *r);
+void computeExtension(t_rameau *r, float *p_xmin, float *p_xmax);
 int countBuds(t_rameau *r);         
 void freeBranches(t_rameau *r);
 

@@ -62,36 +62,52 @@ float computeTop(t_rameau *r)
     return max;
 }
 
-float computeXMin(t_rameau *r)
-{
-    float xmin = r->x;                       // candidat : le rameau lui-même
+// float computeXMin(t_rameau *r)
+// {
+//     float xmin = r->x;
+//
+//     for (int i = 0; i < r->nb_fils; i++)
+//     {
+//         float m = computeXMin(r->p_fils[i]);
+//         if (m < xmin)
+//         {
+//             xmin = m;
+//         }
+//     }
+//
+//     return xmin;
+// }
 
-    for (int i = 0; i < r->nb_fils; i++)
-    {
-        float m = computeXMin(r->p_fils[i]); // minimum du sous-arbre du fils i
-        if (m < xmin)
-        {
-            xmin = m;
+// float computeXMax(t_rameau *r)
+// {
+//     float xmax = r->x;
+//
+//     for (int i = 0; i < r->nb_fils; i++)
+//     {
+//         float m = computeXMax(r->p_fils[i]);
+//         if (m > xmax)
+//         {
+//             xmax = m;
+//         }
+//     }
+//
+//     return xmax;
+// }
+void computeExtension(t_rameau *r, float *p_xmin, float *p_xmax)
+{
+    *p_xmin = r->x;
+    *p_xmax = r->x;
+    for (int i = 0; i < r->nb_fils; i++){
+        float fmin, fmax;
+        computeExtension(r->p_fils[i], &fmin, &fmax);
+
+        if (fmin < *p_xmin){
+            *p_xmin = fmin;
+        }
+        if (fmax > *p_xmax){
+            *p_xmax = fmax;
         }
     }
-
-    return xmin;
-}
-
-float computeXMax(t_rameau *r)
-{
-    float xmax = r->x;
-
-    for (int i = 0; i < r->nb_fils; i++)
-    {
-        float m = computeXMax(r->p_fils[i]);
-        if (m > xmax)
-        {
-            xmax = m;
-        }
-    }
-
-    return xmax;
 }
 
 void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
