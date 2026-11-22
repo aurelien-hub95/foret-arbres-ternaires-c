@@ -17,6 +17,7 @@ typedef struct s_espece {
 
 t_espece *getSpecies(int i);
 t_espece *findSpecies(char *nom);
+float clampDirection(float dir, double limite);
 void growBudSpecies(t_arbre_foret *a, t_rameau *b, int n, double lumiere, t_espece *e);
 void growSeasonSpecies(t_foret *f, t_arbre_foret *a, t_espece *e);
 void growForestSeasonSpecies(t_foret *f, t_espece *e);
