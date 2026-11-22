@@ -174,3 +174,19 @@ void simulateForest(t_foret *f, int S)
         growForestSeason(f);
     }
 }
+
+
+
+void freeForest(t_foret *f)
+{
+    for (int i = 0;i < f->K; i++){
+        freeForestTree(&f->arbres[i]);
+    }
+    free(f->arbres);
+    for (int r =0; r < f->HMAX; r++){
+        free(f->occupation[r]);
+        free(f->lumiere[r]);
+    }
+    free(f->occupation);
+    free(f->lumiere);
+}
